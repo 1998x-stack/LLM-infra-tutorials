@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep five cross-agent skill mirrors in sync with agent_skills/*.
+"""Keep cross-agent skill mirrors in sync with agent_skills/*.
 
 Stdlib-only; no network, no dependency installs, no executing skill code.
 Run with --check in CI, without arguments to write mirrors.
@@ -20,9 +20,12 @@ NAMES = (
     "llm-experiment-reproduce",
     "llm-infra-benchmark",
     "llm-knowledge-curator",
+    "olah-style-paper-posts",
 )
-ALLOWED_FILES = {"SKILL.md"}
+ALLOWED_FILES = {"SKILL.md", "UPSTREAM.md"}
 ALLOWED_FOLDERS = {"references", "assets"}
+OLAH_FOLDERS = {"references", "assets", "scripts"}
+OLAH_EXTENSIONS = {".md", ".json", ".yaml", ".yml", ".txt", ".py", ".css", ".js", ".html"}
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -35,9 +38,11 @@ def canonical_files(name: str) -> dict[Path, bytes]:
         if not path.is_file():
             continue
         rel = path.relative_to(base)
-        if rel.as_posix() != "SKILL.md" and (rel.parts[0] not in ALLOWED_FOLDERS):
+        folders = OLAH_FOLDERS if name == "olah-style-paper-posts" else ALLOWED_FOLDERS
+        extensions = OLAH_EXTENSIONS if name == "olah-style-paper-posts" else {".md", ".json", ".yaml", ".yml", ".txt"}
+        if rel.as_posix() not in ALLOWED_FILES and rel.parts[0] not in folders:
             raise ValueError(f"Unexpected skill file {path.relative_to(ROOT)}")
-        if path.suffix not in (".md", ".json", ".yaml", ".yml", ".txt"):
+        if path.suffix not in extensions:
             raise ValueError(f"Unreviewed asset extension {path.relative_to(ROOT)}")
         out[rel] = path.read_bytes()
     return out

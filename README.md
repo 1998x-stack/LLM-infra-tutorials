@@ -112,7 +112,7 @@ Only public arXiv PDF endpoints are used by the core manifests. The script check
 
 ## Agent Skill v2 playbooks and evaluation
 
-The canonical source is [`agent_skills/`](agent_skills/README.md) (five skills, with detailed `references/` and deliverable `assets/`). Mirrored project-local skills in Claude, Agent, Pi and OpenCode directories are **generated copies**, not independent edits.
+The canonical source is [`agent_skills/`](agent_skills/README.md) (six skills, with supporting references, assets and QA scripts). Mirrored project-local skills in Claude, Agent, Pi and OpenCode directories are **generated copies**, not independent edits.
 
 ```bash
 python3 scripts/sync_agent_skills.py          # regenerate mirrored skills

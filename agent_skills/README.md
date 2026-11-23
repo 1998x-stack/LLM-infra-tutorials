@@ -1,6 +1,6 @@
 # Canonical, portable LLM Infra skills
 
-The five skills in this directory are the **single source of truth**. The same `SKILL.md`, `references/` and `assets/` are copied into five client-specific locations by a deterministic offline sync tool.
+The skills in this directory are the **single source of truth**. Their files are copied into five client-specific locations by a deterministic offline sync tool.
 
 | Skill | Scope | Supporting docs |
 |---|---|---|
@@ -9,6 +9,7 @@ The five skills in this directory are the **single source of truth**. The same `
 | [llm-experiment-reproduce](llm-experiment-reproduce/SKILL.md) | exact/approximate/conceptual reproduction | replication protocol and report |
 | [llm-infra-benchmark](llm-infra-benchmark/SKILL.md) | correctness-first GPU/serving benchmarking | metric definitions and report |
 | [llm-knowledge-curator](llm-knowledge-curator/SKILL.md) | wiki taxonomy, provenance and index | integrity policy and change report |
+| [olah-style-paper-posts](olah-style-paper-posts/SKILL.md) | evidence-grounded illustrated teaching posts | upstream reference, assets and QA scripts |
 
 ## How to edit
 

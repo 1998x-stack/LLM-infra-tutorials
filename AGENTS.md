@@ -14,6 +14,7 @@ The portable skill set is available at `.agent/skills/` and `.agents/skills/`, m
 - `llm-experiment-reproduce`: reproduce a claim with controlled experiments.
 - `llm-infra-benchmark`: characterize GPU/serving behavior.
 - `llm-knowledge-curator`: maintain wiki and JSONL index.
+- `olah-style-paper-posts`: structure evidence-grounded illustrated technical articles.
 
 ## Skill source of truth
 Edit only `agent_skills/<skill>/{SKILL.md,references/,assets/}`. Run `python3 scripts/sync_agent_skills.py` to materialize `.claude`, `.agent`, `.agents`, `.pi` and `.opencode` mirrors. Use `--check` to reject drift in CI.
